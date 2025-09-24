@@ -2,6 +2,7 @@ package com.learning.HospitalManagement.repository;
 
 import com.learning.HospitalManagement.entity.Patient;
 import com.learning.HospitalManagement.entity.type.BloodGroupType;
+import com.learning.HospitalManagement.dto.BloodGroupCountResponseEntity;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -36,8 +37,8 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     //@Query("SELECT p.bloodGroup, Count(p) FROM Patient p GROUP BY p.bloodGroup")
     //List<Object[]> countEachBloodGroupType();
     @Query("SELECT new com.learning.HospitalManagement.dto.BloodGroupCountResponseEntity(p.bloodGroup," +
-            "Count(p)) FROM Patient p GROUP BY p.bloodGroup")
-    List<BloodGroupResponseEntity> countEachBloodGroupType();
+            "COUNT(p)) FROM Patient p GROUP BY p.bloodGroup")
+    List<BloodGroupCountResponseEntity> countEachBloodGroupType();
 
     //@Query(value = "SELECT * FROM patient", nativeQuery = true)
     //List<Patient> findAllPatients();
@@ -49,5 +50,9 @@ public interface PatientRepository extends JpaRepository<Patient, Long> {
     @Modifying
     @Query("UPDATE Patient p SET p.name = :name WHERE p.id = :id")
     int updateNameWithId(@Param("name") String name, @Param("id") Long id);
+
+    //@Query("SELECT p FROM Patient p LEFT JOIN FETCH p.appointments a LEFT JOIN FETCH a.doctor")
+    @Query("SELECT p FROM Patient p LEFT JOIN FETCH p.appointments")
+    List<Patient> findAllPatientWithAppointment();
 
 }

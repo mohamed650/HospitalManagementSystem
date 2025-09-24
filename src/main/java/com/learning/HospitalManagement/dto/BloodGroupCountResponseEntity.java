@@ -8,6 +8,7 @@ import lombok.ToString;
 
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 public class BloodGroupCountResponseEntity {
 
     private BloodGroupType bloodGroupType;
